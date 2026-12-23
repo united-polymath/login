@@ -87,7 +87,7 @@
       '<div class="mwa-top">' +
         '<span class="mwa-tag">Miusae Contest · Certificate</span>' +
         '<h2 class="mwa-title" id="mwa-title">미우새 공모전<br><em>공식 상장</em> 발급 안내</h2>' +
-        '<p class="mwa-sub">11월 9일에 발표된 수상자분들께 공식 상장을 보내드려요.</p>' +
+        '<p class="mwa-sub">수상자 21분 모두에게 공식 상장을 보내드려요.</p>' +
         '<img class="mwa-bird" src="' + CONFIG.bird + '" alt="" aria-hidden="true">' +
       '</div>' +
       '<div class="mwa-body">' +
@@ -99,7 +99,7 @@
           '<li><span class="mwa-k">우수상</span><span class="mwa-n">5명</span><span class="mwa-v">각 상금 30만원</span></li>' +
           '<li><span class="mwa-k">장려상</span><span class="mwa-n">15명</span><span class="mwa-v">강점 코칭권</span></li>' +
         '</ul>' +
-        '<p class="mwa-note">우수상·장려상 수상자께는 개별 안내를 드려요.</p>' +
+        '<p class="mwa-note"><span><b>대상·우수상·장려상</b> 수상자 모두 신청할 수 있어요.</span></p>' +
         '<a class="mwa-cta" href="' + CONFIG.applyUrl + '">공식 상장 발급 신청하기 <span aria-hidden="true">&rarr;</span></a>' +
       '</div>' +
       '<div class="mwa-foot">' +
