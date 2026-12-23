@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미우새 공모전 공식 상장 발급 신청 - LOGIN</title>
+<meta name="description" content="로그인연구소 미우새 공모전 수상자 공식 상장 발급 신청">
+<meta property="og:title" content="미우새 공모전 · 공식 상장 발급 신청">
+<meta property="og:description" content="수상을 축하드려요. 상장을 받을 이메일을 알려 주세요.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&display=swap">
+<style>
+  :root{
+    --neon:#EFFF3A; --ink:#0E0F11; --ink2:#1C1D21; --white:#fff;
+    --gray:#6B6B6B; --line:#E4E4E1; --soft:#F5F5F2; --err:#E5484D;
+    --r-lg:24px; --r-md:16px; --r-sm:12px;
+    --font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --display:'Archivo','Pretendard Variable',Pretendard,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  .hd{position:sticky;top:0;z-index:20;background:rgba(14,15,17,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .hd .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;text-decoration:none;color:#fff;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-.02em}
+  .logo img{height:40px;width:auto;filter:brightness(0) invert(1)}
+  .hd-home{font-size:13px;color:rgba(255,255,255,.7);text-decoration:none}
+  .hd-home:hover{color:var(--neon)}
+
+  /* hero */
+  .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(239,255,58,.22),rgba(239,255,58,0) 68%)}
+  .hero .wrap{position:relative;padding-top:46px;padding-bottom:56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--neon)}
+  .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .hero h1{margin-top:16px;font-size:clamp(30px,7.4vw,44px);line-height:1.16;letter-spacing:-.05em;font-weight:900;max-width:440px}
+  .hero h1 em{font-style:normal;color:var(--neon)}
+  .hero p{margin-top:14px;color:rgba(255,255,255,.68);font-size:15.5px;max-width:330px}
+  .hero-bird{position:absolute;right:6px;bottom:-14px;width:clamp(130px,30vw,190px);filter:drop-shadow(0 16px 26px rgba(0,0,0,.5));pointer-events:none}
+
+  /* info */
+  .info{margin-top:-26px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .info div{background:#fff;border-radius:var(--r-md);padding:16px 14px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .info b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.06em;color:var(--gray)}
+  .info span{display:block;margin-top:6px;font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+
+  /* form card */
+  .card{margin:18px 0 0;background:#fff;border-radius:var(--r-lg);padding:30px 26px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+  .card h2{font-size:21px;letter-spacing:-.04em;font-weight:900}
+  .card .lead{margin-top:6px;font-size:14px;color:var(--gray)}
+  .field{margin-top:26px}
+  .label{display:flex;align-items:baseline;gap:6px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .label i{font-style:normal;color:var(--ink);background:var(--neon);border-radius:4px;padding:0 5px;font-size:11px;font-weight:900}
+  .hint{margin-top:6px;font-size:12.5px;color:var(--gray)}
+  .input{margin-top:10px;width:100%;height:54px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:16px;transition:border-color .15s,box-shadow .15s;outline:none}
+  .input::placeholder{color:#aaa}
+  .input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(239,255,58,.65)}
+  .field.bad .input{border-color:var(--err)}
+  .err{display:none;margin-top:7px;font-size:12.5px;color:var(--err);font-weight:600}
+  .field.bad .err{display:block}
+
+  .awards{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .awards input{position:absolute;opacity:0;pointer-events:none}
+  .awards label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:78px;border-radius:var(--r-sm);border:1.5px solid var(--line);cursor:pointer;transition:all .15s;text-align:center}
+  .awards label b{font-size:16px;font-weight:900;letter-spacing:-.03em}
+  .awards label small{font-size:11.5px;color:var(--gray)}
+  .awards label:hover{border-color:#999}
+  .awards input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+  .awards input:checked+label b{color:var(--neon)}
+  .awards input:checked+label small{color:rgba(255,255,255,.6)}
+  .awards input:focus-visible+label{box-shadow:0 0 0 4px rgba(239,255,58,.8)}
+  .field.bad .awards label{border-color:var(--err)}
+
+  .privacy{margin-top:30px;border-radius:var(--r-md);background:var(--soft);padding:18px 18px 16px}
+  .privacy h3{font-size:14px;font-weight:800}
+  .privacy dl{margin-top:10px;display:grid;grid-template-columns:94px 1fr;gap:6px 10px;font-size:13px;line-height:1.5}
+  .privacy dt{color:var(--gray)}
+  .privacy dd{font-weight:600}
+  .agree{margin-top:14px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14.5px;font-weight:800;padding:12px 14px;border-radius:var(--r-sm);background:#fff;border:1.5px solid var(--line)}
+  .agree input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;border-radius:6px;border:2px solid #bbb;display:grid;place-content:center;cursor:pointer;background:#fff}
+  .agree input:checked{background:var(--ink);border-color:var(--ink)}
+  .agree input:checked:after{content:"";width:10px;height:6px;border:2.5px solid var(--neon);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+  .agree input:focus-visible{box-shadow:0 0 0 4px rgba(239,255,58,.8)}
+  .privacy.bad .agree{border-color:var(--err)}
+  .privacy .err{margin-top:8px}
+  .privacy.bad .err{display:block}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:58px;border:0;border-radius:var(--r-md);background:var(--ink);color:var(--neon);font-size:17px;font-weight:900;letter-spacing:-.02em;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s;text-decoration:none}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(14,15,17,.25)}
+  .btn:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .submit{margin-top:24px}
+  .alert{display:none;margin-top:16px;padding:13px 15px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.55;font-weight:600}
+  .alert.on{display:block}
+  .alert.err{background:#FDECEC;color:#B4232A}
+  .alert.warn{background:#FFF9C9;color:#5A5300}
+  .spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(239,255,58,.35);border-top-color:var(--neon);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* review sheet */
+  .sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,12,.6)}
+  .sheet.on{display:flex}
+  .sheet-card{width:100%;max-width:420px;background:#fff;border-radius:var(--r-lg);padding:26px 22px 20px}
+  .sheet-card h3{font-size:20px;font-weight:900;letter-spacing:-.04em}
+  .sheet-card p{margin-top:6px;font-size:13.5px;color:var(--gray)}
+  .review{margin-top:16px;border:1.5px solid var(--ink);border-radius:var(--r-md);overflow:hidden}
+  .review div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:13px 15px;font-size:14.5px}
+  .review div+div{border-top:1px dashed var(--line)}
+  .review dt{color:var(--gray);font-size:13px;padding-top:1px}
+  .review dd{font-weight:800;word-break:break-all}
+  .review .em{background:var(--neon)}
+  .sheet-btns{margin-top:16px;display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+  .sheet-btns .btn{height:54px;font-size:15.5px}
+
+  /* done */
+  .done{display:none;text-align:center;padding:40px 24px 34px}
+  .done.on{display:block}
+  .done img{width:132px;height:auto}
+  .done h2{margin-top:10px;font-size:26px;font-weight:900;letter-spacing:-.05em}
+  .done p{margin-top:8px;color:var(--gray);font-size:14.5px}
+  .receipt{display:inline-flex;flex-direction:column;gap:2px;margin-top:20px;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:14px 24px}
+  .receipt small{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.55);font-family:var(--display)}
+  .receipt b{font-family:var(--display);font-size:22px;letter-spacing:.04em;color:var(--neon)}
+  .done ul{list-style:none;margin:22px auto 0;max-width:360px;text-align:left;font-size:13.5px;color:#444;background:var(--soft);border-radius:var(--r-md);padding:14px 16px}
+  .done li{padding-left:14px;position:relative}
+  .done li+li{margin-top:6px}
+  .done li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+  .done .btn{margin:24px auto 0;max-width:260px}
+
+  .ft{padding:34px 0 50px;text-align:center;font-size:12.5px;color:#999}
+  .ft a{color:#777}
+
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .hero .wrap{padding-top:34px;padding-bottom:50px}
+    .hero p{font-size:14.5px;max-width:58%}
+    .info{grid-template-columns:1fr;gap:8px;margin-top:-22px}
+    .info div{display:flex;align-items:center;gap:12px;padding:13px 16px}
+    .info span{margin-top:0}
+    .info b{flex:none;width:62px}
+    .card{padding:26px 18px;border-radius:20px}
+    .awards label{height:70px}
+    .privacy dl{grid-template-columns:78px 1fr}
+    .sheet{align-items:flex-end;padding:0}
+    .sheet-card{border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="LOGIN 홈으로">
+      <img src="/assets/img/7ca059b88139.webp" alt="LOGIN" onerror="this.replaceWith(document.createTextNode('LOGIN'))">
+    </a>
+    <a class="hd-home" href="/">홈으로</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Miusae Contest · Certificate</span>
+    <h1>미우새 공모전<br><em>공식 상장</em> 발급 신청</h1>
+    <p>수상을 진심으로 축하드려요. 상장을 받을 이메일을 알려 주세요.</p>
+    <img class="hero-bird" src="assets/bird-sit.webp" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="info" aria-label="신청 안내">
+    <div><b>대상</b><span>미우새 공모전 수상자<br>(대상·우수상·장려상)</span></div>
+    <div><b>확인</b><span>공모전 접수 정보와<br>대조 후 발급</span></div>
+    <div><b>수령</b><span>입력한 이메일로<br>상장 발송</span></div>
+  </div>
+
+  <div class="card" id="formCard">
+    <form id="form" novalidate>
+      <h2>신청 정보</h2>
+      <p class="lead">모든 항목은 필수예요.</p>
+
+      <div class="field" id="f-award">
+        <div class="label" id="lb-award">수상 부문 <i>필수</i></div>
+        <div class="awards" role="radiogroup" aria-labelledby="lb-award">
+          <input type="radio" name="award" id="aw1" value="대상"><label for="aw1"><b>대상</b><small>1명</small></label>
+          <input type="radio" name="award" id="aw2" value="우수상"><label for="aw2"><b>우수상</b><small>5명</small></label>
+          <input type="radio" name="award" id="aw3" value="장려상"><label for="aw3"><b>장려상</b><small>15명</small></label>
+        </div>
+        <p class="err">수상 부문을 선택해 주세요.</p>
+      </div>
+
+      <div class="field" id="f-name">
+        <label class="label" for="name">이름 <i>필수</i></label>
+        <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="20" placeholder="공모전 신청 때와 같은 이름">
+        <p class="err">이름을 2자 이상 입력해 주세요.</p>
+      </div>
+
+      <div class="field" id="f-phone">
+        <label class="label" for="phone">공모전 신청 당시 연락처 <i>필수</i></label>
+        <p class="hint">공모전에 접수할 때 적은 번호를 입력해 주세요. 수상자 본인 확인에 사용해요.</p>
+        <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000">
+        <p class="err">휴대폰 번호를 정확히 입력해 주세요.</p>
+      </div>
+
+      <div class="field" id="f-email">
+        <label class="label" for="email">상장 수령 이메일 <i>필수</i></label>
+        <p class="hint">상장은 이 주소로 발송돼요. 자주 확인하는 메일을 적어 주세요.</p>
+        <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="example@email.com">
+        <p class="err">이메일 주소를 정확히 입력해 주세요.</p>
+      </div>
+
+      <div class="privacy" id="f-privacy">
+        <h3>개인정보 수집 및 이용 동의</h3>
+        <dl>
+          <dt>수집 목적</dt><dd>미우새 공모전 수상자 본인 확인 및 공식 상장 발송</dd>
+          <dt>수집 항목</dt><dd>수상 부문, 이름, 연락처, 이메일</dd>
+          <dt>보유 기간</dt><dd>상장 발송 완료 후 1년 이내 파기 (요청 시 즉시 삭제)</dd>
+          <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 상장 발급 신청이 어려워요.</dd>
+        </dl>
+        <label class="agree"><input type="checkbox" id="privacy"> 개인정보 수집 및 이용에 동의합니다 (필수)</label>
+        <p class="err">개인정보 수집 및 이용에 동의해 주세요.</p>
+      </div>
+
+      <div class="alert warn" id="cfgAlert">지금은 신청을 준비하고 있어요. 잠시 후 다시 방문해 주세요.</div>
+      <div class="alert err" id="formAlert" role="alert"></div>
+
+      <button class="btn submit" id="submitBtn" type="submit">입력 내용 확인하기</button>
+    </form>
+
+    <section class="done" id="done" aria-live="polite">
+      <img src="assets/bird-wave.webp" alt="">
+      <h2>신청이 접수됐어요</h2>
+      <p>수상자 확인 후 상장을 이메일로 보내드릴게요.</p>
+      <div class="receipt"><small>RECEIPT NO.</small><b id="receiptNo">-</b></div>
+      <ul>
+        <li><span id="doneEmail"></span>으로 상장을 보내드려요.</li>
+        <li>메일이 보이지 않으면 스팸함도 확인해 주세요.</li>
+        <li>정보를 바꿔야 하면 접수번호와 함께 <a id="doneMail" href="#"></a>로 알려 주세요.</li>
+      </ul>
+      <a class="btn" href="/">LOGIN 홈으로</a>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">문의 <a id="ftMail" href="#"></a> · <a href="/privacy">개인정보처리방침</a><br>© LOGIN 로그인연구소</div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <h3 id="sheetTitle">이 정보로 신청할까요?</h3>
+    <p>상장은 아래 이메일로 발송돼요. 한 번 더 확인해 주세요.</p>
+    <dl class="review">
+      <div><dt>수상 부문</dt><dd id="rvAward"></dd></div>
+      <div><dt>이름</dt><dd id="rvName"></dd></div>
+      <div><dt>연락처</dt><dd id="rvPhone"></dd></div>
+      <div><dt>수령 이메일</dt><dd><span class="em" id="rvEmail"></span></dd></div>
+    </dl>
+    <div class="sheet-btns">
+      <button type="button" class="btn ghost" id="editBtn">수정하기</button>
+      <button type="button" class="btn" id="confirmBtn">신청하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.MIUSAE_AWARD || {};
+  var mail = C.CONTACT_EMAIL || 'wearetheloginlab@gmail.com';
+  ['ftMail', 'doneMail'].forEach(function (id) { var a = document.getElementById(id); a.href = 'mailto:' + mail; a.textContent = mail; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), submitBtn = $('submitBtn'), alertBox = $('formAlert');
+  var ready = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(C.SUBMIT_URL || '');
+  // 같은 신청을 다시 보내도 한 건으로 처리하기 위한 표시
+  var requestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  if (!ready) { $('cfgAlert').classList.add('on'); submitBtn.disabled = true; }
+
+  var RE_PHONE = /^01[016789][0-9]{7,8}$/;
+  var RE_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var digits = function (s) { return String(s || '').replace(/\D/g, ''); };
+  function fmtPhone(d) {
+    d = digits(d).slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  $('phone').addEventListener('input', function (e) { e.target.value = fmtPhone(e.target.value); });
+
+  function values() {
+    var a = form.querySelector('input[name="award"]:checked');
+    return {
+      award: a ? a.value : '',
+      name: $('name').value.trim(),
+      phone: digits($('phone').value),
+      email: $('email').value.trim().toLowerCase(),
+      privacy: $('privacy').checked
+    };
+  }
+  function check(v) {
+    var bad = {
+      'f-award': !v.award,
+      'f-name': v.name.length < 2 || v.name.length > 20,
+      'f-phone': !RE_PHONE.test(v.phone),
+      'f-email': !RE_EMAIL.test(v.email) || v.email.length > 120,
+      'f-privacy': !v.privacy
+    };
+    var first = null;
+    Object.keys(bad).forEach(function (id) {
+      $(id).classList.toggle('bad', bad[id]);
+      if (bad[id] && !first) first = id;
+    });
+    return first;
+  }
+  // 입력하면 해당 칸의 오류 표시를 지움
+  form.addEventListener('input', function (e) { var f = e.target.closest('.field,.privacy'); if (f) f.classList.remove('bad'); hideAlert(); });
+  form.addEventListener('change', function (e) { var f = e.target.closest('.field,.privacy'); if (f) f.classList.remove('bad'); });
+
+  function showAlert(msg) { alertBox.textContent = msg; alertBox.classList.add('on'); }
+  function hideAlert() { alertBox.classList.remove('on'); }
+
+  var sheet = $('sheet'), lastFocus = null, sending = false;
+  function openSheet(v) {
+    $('rvAward').textContent = v.award; $('rvName').textContent = v.name;
+    $('rvPhone').textContent = fmtPhone(v.phone); $('rvEmail').textContent = v.email;
+    lastFocus = document.activeElement;
+    sheet.classList.add('on'); $('confirmBtn').focus();
+  }
+  function closeSheet() { if (sending) return; sheet.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  $('editBtn').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('on')) closeSheet(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); hideAlert();
+    if (!ready) return;
+    var v = values(), first = check(v);
+    if (first) {
+      var el = $(first); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var inp = el.querySelector('input'); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 300);
+      return;
+    }
+    openSheet(v);
+  });
+
+  var MESSAGES = {
+    duplicate: '이미 이 연락처로 접수된 신청이 있어요. 정보를 바꿔야 하면 ' + mail + '로 알려 주세요.',
+    privacy_required: '개인정보 수집 및 이용에 동의해 주세요.',
+    invalid_award: '수상 부문을 다시 선택해 주세요.',
+    invalid_name: '이름을 다시 확인해 주세요.',
+    invalid_phone: '연락처를 다시 확인해 주세요.',
+    invalid_email: '이메일 주소를 다시 확인해 주세요.'
+  };
+
+  $('confirmBtn').addEventListener('click', async function () {
+    if (sending) return;
+    var v = values(), btn = this;
+    sending = true; btn.disabled = true; $('editBtn').disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> 저장 중';
+    var result = null, failMsg = null;
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 30000);
+    try {
+      var res = await fetch(C.SUBMIT_URL, {
+        method: 'POST', signal: ctrl.signal,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ requestId: requestId, award: v.award, name: v.name, phone: v.phone, email: v.email, privacy: v.privacy })
+      });
+      result = await res.json();
+      if (!result || result.ok !== true || !result.receipt_no) {
+        failMsg = (result && MESSAGES[result.code]) || '신청이 저장되지 않았어요. 잠시 후 다시 시도해 주세요.';
+      }
+    } catch (err) {
+      failMsg = '저장이 확인되지 않았어요. 신청하기를 한 번 더 눌러 주세요. 두 번 눌러도 한 건으로 접수돼요.';
+    }
+    clearTimeout(timer);
+    sending = false; btn.disabled = false; $('editBtn').disabled = false; btn.textContent = '신청하기';
+    sheet.classList.remove('on');
+
+    if (failMsg) {                       // 저장에 실패하면 완료 화면을 절대 보여주지 않음
+      showAlert(failMsg);
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    // 실제 저장 성공 응답(접수번호)을 받은 경우에만 완료 화면
+    $('receiptNo').textContent = result.receipt_no;
+    $('doneEmail').textContent = v.email;
+    form.style.display = 'none';
+    $('done').classList.add('on');
+    $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
