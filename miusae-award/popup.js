@@ -7,7 +7,7 @@
   'use strict';
 
   var CONFIG = {
-    live: false,                              // false: ?award-popup=1 로만 보임 / true: 방문자에게 공개
+    live: true,                               // false: ?award-popup=1 로만 보임 / true: 방문자에게 공개
     showUntil: '2026-12-30T23:59:59+09:00',   // 이 시각 이후로는 팝업이 뜨지 않음
     paths: ['/', '/index.html'],              // 팝업을 띄울 페이지
     applyUrl: '/miusae-award/',
