@@ -1124,7 +1124,7 @@ var V = {
     return '';
   },
   phone: function(){ var d = normPhone(state.form.phone); if (!d) return '휴대전화 번호를 입력해 주세요.'; if (!/^01[016789]\d{7,8}$/.test(d)) return '휴대전화 번호를 정확히 입력해 주세요.'; return ''; },
-  region: function(){ var f = state.form; if (!f.sido.trim()) return '시·도를 입력해 주세요.'; if (!f.sigungu.trim()) return '시·군·구를 입력해 주세요.'; if (!f.dong.trim()) return '읍·면·동을 입력해 주세요.'; return ''; },
+  region: function(){ var f = state.form; if (!f.sido.trim()) return '시·도를 입력해 주세요.'; if (!isSeoul(f.sido)) return '서울 거주자만 참가할 수 있습니다. 시·도를 확인해 주세요.'; if (!f.sigungu.trim()) return '시·군·구를 입력해 주세요.'; if (!f.dong.trim()) return '읍·면·동을 입력해 주세요.'; return ''; },
   status: function(){ return state.form.status ? '' : '해당하는 항목을 선택해 주세요.'; },
   source: function(){ return state.form.source ? '' : '알게 된 경로를 선택해 주세요.'; },
   consent: function(){ return state.form.consent ? '' : '개인정보 수집·이용에 동의해 주세요.'; },
@@ -1138,7 +1138,7 @@ var APPLY_KEYS = ['name','birth','phone','region','status','source','consent'];
 var WRITE_KEYS = ['title','q1','q2','q3','checks'];
 function countOf(k){ return Array.from(state.answers[k].trim()).length; }
 function checkAnswer(k){ var n = countOf(k); if (!n) return '답변을 작성해 주세요.'; if (n < CONFIG.answerMin[k]) return '최소 ' + CONFIG.answerMin[k] + '자 이상 작성해 주세요. (지금 ' + n + '자)'; return ''; }
-var FOCUS_TARGET = { name:'#f-name', birth:'#f-birth', phone:'#f-phone', region:function(){ return !state.form.sido.trim() ? '#f-si' : !state.form.sigungu.trim() ? '#f-gu' : '#f-dong'; }, status:'#chips-status input', source:'#chips-source input', consent:'#f-consent', title:'#f-title', q1:'#f-q1', q2:'#f-q2', q3:'#f-q3', checks:'[data-check]' };
+var FOCUS_TARGET = { name:'#f-name', birth:'#f-birth', phone:'#f-phone', region:function(){ return !isSeoul(state.form.sido) ? '#f-si' : !state.form.sigungu.trim() ? '#f-gu' : '#f-dong'; }, status:'#chips-status input', source:'#chips-source input', consent:'#f-consent', title:'#f-title', q1:'#f-q1', q2:'#f-q2', q3:'#f-q3', checks:'[data-check]' };
 var shown = {};
 function setErr(key, msg){
   var el = $('#err-' + key); if (el) el.textContent = msg;
@@ -1335,6 +1335,7 @@ function buildPayload(){
   var story = QKEYS.map(function(k, i){ return '[Q' + (i + 1) + '] ' + QTITLES[k] + '\n' + ans[k]; }).join('\n\n');
   return { receiptNo:makeReceiptNo(), name:f.name.trim(), birth:fmtBirth(f.birth), phone:fmtPhone(f.phone), regionSido:f.sido.trim(), regionSigungu:f.sigungu.trim(), regionDong:f.dong.trim(), region:regionText(), answers:ans, charCounts:{ q1:countOf('q1'), q2:countOf('q2'), q3:countOf('q3') }, status:f.status, source:f.source, privacyConsent:true, title:state.title.trim(), story:story, charCount:countOf('q1') + countOf('q2') + countOf('q3'), confirmations:{ noAI:true, notPublic:true, noEditAfterSubmit:true }, submittedAt:new Date(now).toISOString(), submittedAtMs:now, submittedAtKST:fmtKST(now), utm:utmPayload() };
 }
+function isSeoul(v){ return /^(서울|seoul)/i.test((v || '').normalize('NFC').replace(/\s/g, '')); }
 function regionText(){ var f = state.form; return [f.sido, f.sigungu, f.dong].map(function(v){ return (v || '').trim(); }).filter(Boolean).join(' '); }
 function toReceipt(d){ return { receiptNo:d.receiptNo, name:d.name, title:d.title, at:d.submittedAtMs ? fmtKST(d.submittedAtMs) : (d.submittedAtKST || '') }; }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
