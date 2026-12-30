@@ -1402,7 +1402,7 @@ html body ::-webkit-scrollbar-thumb { background: rgba(20,21,24,.16); border-rad
           <p class="text-on-surface-variant text-sm md:text-base mb-5">미운 오리였던 그때의 나, 지금의 나, 그리고 내가 되고 싶은 백조. 질문 3개로 내 이야기 한 편 완성!</p>
           <dl class="grid grid-cols-[84px_1fr] gap-y-2 text-sm mb-6">
             <dt class="text-slate-400">참가 대상</dt><dd class="font-semibold text-on-surface">서울 거주 2001~2007년생 청년</dd>
-            <dt class="text-slate-400">접수 기간</dt><dd class="font-semibold text-on-surface">2026.12.14(월) ~ 12.28(월) 23:59</dd>
+            <dt class="text-slate-400">접수 기간</dt><dd class="font-semibold text-on-surface">2026.12.14(월) ~ 2027.1.6(수) 23:59</dd>
             <dt class="text-slate-400">시상 규모</dt><dd class="font-semibold text-on-surface">총상금 200만원 · 21명</dd>
             <dt class="text-slate-400">수상 혜택</dt><dd class="font-semibold text-on-surface">대상 50만원 · 우수상 30만원 · 장려상 강점 발견 코칭권</dd>
           </dl>
@@ -1612,10 +1612,10 @@ html body ::-webkit-scrollbar-thumb { background: rgba(20,21,24,.16); border-rad
   function openFromHash() { if (location.hash === '#contest') switchMainTab('공모전'); }
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
-  // 미우새 2기: 12.14 ~ 12.28 접수
-  var now = new Date(), deadline = new Date('2026-12-28T23:59:59+09:00');
+  // 미우새 2기: 2026.12.14 ~ 2027.1.6 접수
+  var now = new Date(), deadline = new Date('2027-01-06T23:59:59+09:00');
   var chip = document.getElementById('ct-state-chip'), dd = document.getElementById('ct-dday'), go = document.getElementById('ct-go');
-  var days = Math.ceil((new Date(2026, 11, 28) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  var days = Math.ceil((new Date(2027, 0, 6) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
   if (now <= deadline) { dd.textContent = days > 0 ? '접수 마감 D-' + days : '오늘 마감'; return; }
   chip.className = 'px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[12px] font-bold';
   chip.textContent = '접수 마감';
